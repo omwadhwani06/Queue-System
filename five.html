@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Queue Management System</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    :root {
+      --primary: #3b82f6;
+      --primary-dark: #1e3a8a;
+      --text-light: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    /* ===== HERO SECTION ===== */
+    .hero {
+      height: 100vh;
+      background: url('./image.png') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      position: relative;
+      color: var(--text-light);
+    }
+
+    /* Dark overlay for readability */
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.45);
+    }
+
+    .hero-content {
+      position: relative;
+      max-width: 800px;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      font-weight: 700;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      line-height: 1.6;
+      margin-bottom: 40px;
+    }
+
+    .hero button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 14px 32px;
+      font-size: 1rem;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    .hero button:hover {
+      background: var(--primary-dark);
+    }
+
+    /* ===== DASHBOARD WRAPPER ===== */
+    body {
+      background: #f0f6fa;
+      color: #1f2937;
+    }
+
+    .dashboard-wrapper {
+      width: 100%;
+      max-width: 1400px;
+      margin: 0 auto;
+      background: rgba(255, 255, 255, 0.9);
+      border-radius: 20px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      backdrop-filter: blur(6px);
+      overflow: hidden;
+      padding-bottom: 60px;
+    }
+
+    /* ===== Dashboard Header ===== */
+    .dashboard-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20px 30px;
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      color: #fff;
+    }
+
+    .dashboard-header h1 {
+      font-size: 1.8rem;
+      font-weight: 600;
+    }
+
+    .dashboard-user {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.95rem;
+    }
+
+    .dashboard-user i {
+      font-size: 1.4rem;
+    }
+
+    /* ===== Patient Section ===== */
+    .patient-container {
+      padding: 40px;
+    }
+
+    .patient-container h2 {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      text-align: center;
+      margin-bottom: 8px;
+    }
+
+    .patient-container p.subtitle {
+      text-align: center;
+      color: #4b5563;
+      font-size: 1.05rem;
+      margin-bottom: 40px;
+    }
+
+    /* Grid for feature cards */
+    .features {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 28px;
+    }
+
+    @media (max-width: 1024px) {
+      .features { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 640px) {
+      .features { grid-template-columns: 1fr; }
+    }
+
+    /* Feature cards */
+    .feature-card {
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 32px 24px;
+      text-align: center;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      transition: all 0.3s ease;
+      border-top: 4px solid transparent;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .feature-card i {
+      font-size: 2.6rem;
+      color: var(--primary);
+      margin-bottom: 16px;
+      transition: transform 0.3s ease;
+    }
+
+    .feature-card h3 {
+      font-size: 1.25rem;
+      color: var(--primary-dark);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .feature-card p {
+      color: #4b5563;
+      font-size: 0.95rem;
+      line-height: 1.4;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+      border-top: 4px solid var(--primary);
+      background: #f8fbff;
+    }
+
+    .feature-card:hover i {
+      transform: scale(1.1);
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      margin-top: 30px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HERO SECTION ===== -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Queue Management System</h1>
+      <p>
+        Streamline hospital or clinic visits with online token generation, real-time queue
+        updates, appointment booking, and analytics—all in one seamless platform.
+      </p>
+      <button onclick="document.getElementById('dashboard').scrollIntoView({behavior:'smooth'})">
+        Enter Dashboard
+      </button>
+    </div>
+  </section>
+
+  <!-- ===== DASHBOARD ===== -->
+  <div id="dashboard" class="dashboard-wrapper">
+    <header class="dashboard-header">
+      <h1>Hospital Queue Management</h1>
+      <div class="dashboard-user">
+        <i class="fas fa-user-circle"></i> John Doe
+      </div>
+    </header>
+
+    <div id="patient-page" class="page patient-container">
+      <h2>Patient Dashboard</h2>
+      <p class="subtitle">Welcome! Please select a service below:</p>
+
+      <div class="features">
+        <div class="feature-card" onclick="openGenerateTokenForm()">
+          <i class="fas fa-ticket-alt"></i>
+          <h3>Generate Token</h3>
+          <p>Get a walk-in token for registration.</p>
+        </div>
+
+        <div class="feature-card" onclick="openAppointmentForm()">
+          <i class="fas fa-calendar-check"></i>
+          <h3>Book Appointment</h3>
+          <p>Schedule your appointment with doctor.</p>
+        </div>
+
+        <div class="feature-card" onclick="tokenStatus()">
+          <i class="fas fa-info-circle"></i>
+          <h3>Token Status</h3>
+          <p>Check your current token progress.</p>
+        </div>
+
+        <div class="feature-card" onclick="openPriorityTokenForm()">
+          <i class="fas fa-exclamation-triangle"></i>
+          <h3>Priority Token</h3>
+          <p>Emergency / Senior Citizen / Pregnancy.</p>
+        </div>
+
+        <div class="feature-card" onclick="patientFlow()">
+          <i class="fas fa-route"></i>
+          <h3>Patient Flow</h3>
+          <p>Track journey: Registration → Consultation → Billing → Pharmacy.</p>
+        </div>
+
+        <div class="feature-card" onclick="realTimeUpdates()">
+          <i class="fas fa-clock"></i>
+          <h3>Real-Time Updates</h3>
+          <p>See Now Serving screens & estimated wait times.</p>
+        </div>
+
+        <div class="feature-card" onclick="analytics()">
+          <i class="fas fa-chart-line"></i>
+          <h3>Analytics & Reports</h3>
+          <p>View wait times, peak hours & performance stats.</p>
+        </div>
+
+        <div class="feature-card" onclick="remoteQueue()">
+          <i class="fas fa-laptop-medical"></i>
+          <h3>Remote Queue</h3>
+          <p>Take token online & get live updates.</p>
+        </div>
+      </div>
+
+      <!-- Dynamic Areas -->
+      <div id="patient-form" class="card" style="display:none;"></div>
+      <div id="patient-output" class="card" style="display:none;">
+        <h3 id="patient-output-title"></h3>
+        <p id="patient-output-body"></p>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Check Token Status</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif;}
+    body{
+      background:linear-gradient(135deg,#e0f2fe,#bae6fd);
+      min-height:100vh;display:flex;justify-content:center;align-items:center;
+      padding:20px;
+    }
+    .card{
+      background:#fff;padding:25px;border-radius:14px;
+      box-shadow:0 6px 18px rgba(0,0,0,0.1);
+      max-width:450px;width:100%;text-align:center;
+    }
+    h2{
+      font-size:1.6rem;color:#0077cc;margin-bottom:15px;
+      display:flex;align-items:center;justify-content:center;gap:10px;
+    }
+    input{
+      width:100%;padding:12px;margin:12px 0;border:1px solid #ccc;
+      border-radius:10px;font-size:1rem;
+    }
+    input:focus{border-color:#0077cc;outline:none;}
+    button{
+      width:100%;padding:12px;margin-top:10px;background:#0077cc;color:#fff;
+      border:none;border-radius:10px;font-size:1rem;cursor:pointer;
+      transition:background .3s;
+    }
+    button:hover{background:#005fa3;}
+    .back-btn{
+      display:inline-block;margin-top:20px;padding:10px 14px;
+      border:2px solid #0077cc;border-radius:8px;color:#0077cc;
+      text-decoration:none;transition:all .3s;
+    }
+    .back-btn:hover{background:#0077cc;color:#fff;}
+    #statusResult{
+      margin-top:20px;font-size:1.1rem;font-weight:600;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2><i class="fa-solid fa-magnifying-glass"></i> Check Token Status</h2>
+    <p style="color:#555;margin-bottom:20px;">
+      Enter your token number to see the current status.
+    </p>
+
+    <input type="number" id="tokenNumber" placeholder="Enter Token Number" />
+    <button onclick="checkStatus()">Check Status</button>
+
+    <div id="statusResult"></div>
+
+    <a href="patient.html" class="back-btn">⬅ Back</a>
+  </div>
+
+<script>
+async function checkStatus() {
+  const tokenNum = document.getElementById("tokenNumber").value.trim();
+  const result = document.getElementById("statusResult");
+
+  if (!tokenNum) {
+    result.style.color = "red";
+    result.textContent = "⚠ Please enter a token number.";
+    return;
+  }
+
+  try {
+    const res = await fetch(`http://localhost:3000/api/tokens/status/${tokenNum}`);
+    const data = await res.json();
+
+    if (res.ok) {
+      result.style.color = "#0f766e";
+      result.innerHTML = `
+        ✅ Token <strong>${data.tokenNumber}</strong><br/>
+        Name: ${data.name}<br/>
+        Mobile: ${data.mobile}<br/>
+        Status: <strong>${data.status}</strong>
+      `;
+    } else {
+      result.style.color = "red";
+      result.textContent = `⚠ ${data.message}`;
+    }
+  } catch (err) {
+    result.style.color = "red";
+    result.textContent = "⚠ Server error. Please try again.";
+  }
+}
+</script>
+</body>
+</html>

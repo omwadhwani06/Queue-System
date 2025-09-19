@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Book Appointment</title>
+  <style>
+    :root {
+      --bg:#f4fbff;
+      --card:#ffffff;
+      --accent:#0077cc;
+      --muted:#6b7280;
+      --success:#0f766e;
+      --radius:14px;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+    body {
+      margin:0;
+      background: linear-gradient(180deg, #eaf6ff 0%, var(--bg) 100%);
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:28px;
+      color:#0f172a;
+    }
+    .container {
+      width:100%;
+      max-width:600px;
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow:0 8px 30px rgba(11,35,70,0.08);
+      padding:28px;
+    }
+    .heading {
+      display:flex;
+      align-items:center;
+      gap:14px;
+      margin-bottom:6px;
+    }
+    .logo {
+      width:56px;
+      height:56px;
+      background:linear-gradient(135deg,var(--accent),#00b4ff 140%);
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      box-shadow:0 6px 18px rgba(0,119,204,0.18);
+      flex-shrink:0;
+    }
+    .logo svg { width:32px; height:32px; fill:white; }
+    h1 { margin:0; font-size:20px; letter-spacing:0.2px; }
+    p.lead { margin:6px 0 18px 0; color:var(--muted); font-size:14px; }
+
+    form .grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+    @media (max-width:520px){ form .grid{ grid-template-columns:1fr; } }
+
+    label {
+      display:block;
+      font-size:13px;
+      margin-bottom:6px;
+      color:#0b1220;
+      font-weight:600;
+    }
+    input[type="text"],
+    input[type="tel"],
+    input[type="date"],
+    input[type="time"],
+    input[type="number"],
+    select,
+    textarea {
+      width:100%;
+      padding:10px 12px;
+      border-radius:10px;
+      border:1px solid #e6eef6;
+      background:linear-gradient(180deg,#fff,#fbfdff);
+      box-sizing:border-box;
+      outline:none;
+      font-size:14px;
+      color:#042033;
+    }
+    textarea { min-height:96px; resize:vertical; }
+    .small { font-size:12px; color:var(--muted); margin-top:6px; }
+    .radio-row { display:flex; gap:12px; align-items:center; }
+    .radio-row label { font-weight:500; margin:0; font-size:14px; }
+
+    .actions {
+      display:flex; gap:10px; align-items:center; margin-top:14px;
+    }
+    button {
+      padding:10px 14px;
+      border-radius:10px;
+      border:0;
+      cursor:pointer;
+      font-weight:600;
+      font-size:14px;
+    }
+    .btn-primary { background:var(--accent); color:white; box-shadow:0 6px 18px rgba(0,119,204,0.12); }
+    .btn-ghost { background:transparent; color:var(--accent); border:1px solid rgba(0,119,204,0.12); }
+
+    .success {
+      display:none;
+      padding:10px 12px;
+      border-radius:10px;
+      background:linear-gradient(90deg,#e6fffa,#e9f9ff);
+      border:1px solid #d0fbf1;
+      color:var(--success);
+      font-weight:700;
+      font-size:14px;
+      margin-top:12px;
+    }
+    .error { color:#b91c1c; font-size:13px; margin-top:6px; display:none; }
+  </style>
+</head>
+<body>
+  <div class="container" role="main" aria-labelledby="book-heading">
+    <div class="heading">
+      <div class="logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 2v6a4 4 0 1 1-8 0V6a1 1 0 0 0-2 0v2a6 6 0 0 0 12 0V2h-2zM20 13a3 3 0 0 0-3 3v4a2 2 0 1 0 4 0v-4a3 3 0 0 0-1-2.236V13z"/>
+        </svg>
+      </div>
+      <div>
+        <h1 id="book-heading">Book Appointment</h1>
+        <p class="lead">Book your appointment quickly and easily with just a few details.</p>
+      </div>
+    </div>
+
+    <form id="appointment-form" novalidate>
+      <div class="grid">
+        <div>
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="e.g., Rahul Sharma" required>
+        </div>
+        <div>
+          <label for="phone">Contact Number</label>
+          <input id="phone" name="phone" type="tel" placeholder="10-digit mobile number" required pattern="[0-9]{10}">
+        </div>
+        <div>
+          <label for="dob">Date of Birth</label>
+          <input id="dob" name="dob" type="date" required>
+        </div>
+        <div>
+          <label for="age">Age (years)</label>
+          <input id="age" name="age" type="number" placeholder="e.g., 32" min="0" max="150">
+        </div>
+        <div>
+          <label>Gender</label>
+          <div class="radio-row">
+            <label><input type="radio" name="gender" value="Male" required> Male</label>
+            <label><input type="radio" name="gender" value="Female"> Female</label>
+            <label><input type="radio" name="gender" value="Other"> Other</label>
+          </div>
+        </div>
+        <div>
+          <label for="doctor_specialty">Doctor Specialty</label>
+          <select id="doctor_specialty" name="doctor_specialty" required>
+            <option value="">-- Select specialty --</option>
+            <option>Dermatologist</option>
+            <option>Cardiologist</option>
+            <option>Orthopedist</option>
+            <option>Psychologist</option>
+            <option>Pediatrician</option>
+            <option>General Physician</option>
+          </select>
+        </div>
+        <div>
+          <label for="appointment_date">Appointment Date</label>
+          <input id="appointment_date" name="appointment_date" type="date" required>
+        </div>
+        <div>
+          <label for="appointment_time">Appointment Time</label>
+          <input id="appointment_time" name="appointment_time" type="time" required>
+        </div>
+        <div style="grid-column:1/-1;">
+          <label for="reason">Reason for Visit / Symptoms</label>
+          <textarea id="reason" name="reason" placeholder="Describe your symptoms or reason for the visit"></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn-primary">Book Appointment</button>
+        <button type="reset" class="btn-ghost">Reset</button>
+        <div class="error" role="alert" id="formError"></div>
+      </div>
+      <div class="success" id="successMsg">Appointment booked! Confirmation sent to your phone.</div>
+    </form>
+       <a href="patient.html"><button class="role-btn">⬅ Back</button></a>
+
+  </div>
+
+  <script>
+    const form = document.getElementById('appointment-form');
+    const phoneEl = document.getElementById('phone');
+    const dobEl = document.getElementById('dob');
+    const ageEl = document.getElementById('age');
+    const dateEl = document.getElementById('appointment_date');
+    const errorEl = document.getElementById('formError');
+    const successEl = document.getElementById('successMsg');
+
+    // Set min date to today and restrict DOB to today or earlier
+    (function setMinDate(){
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      const ymd = `${yyyy}-${mm}-${dd}`; // <-- fixed backticks
+      dateEl.min = ymd;
+      dobEl.max = ymd;
+    })();
+
+    // Auto-calc age
+    dobEl.addEventListener('change', () => {
+      const val = dobEl.value;
+      if (!val) return;
+      const birth = new Date(val);
+      const today = new Date();
+      let years = today.getFullYear() - birth.getFullYear();
+      const m = today.getMonth() - birth.getMonth();
+      if (m < 0 || (m === 0 && today.getDate() < birth.getDate())) years--;
+      if (years < 0) years = 0;
+      ageEl.value = years;
+    });
+
+    function validateForm(){
+      errorEl.style.display = 'none';
+      const phone = phoneEl.value.trim();
+      const phonePattern = /^[0-9]{10}$/;
+      if (!phonePattern.test(phone)) return 'Enter a valid 10-digit contact number.';
+      if (!document.querySelector('input[name="gender"]:checked')) return 'Please select gender.';
+      return '';
+    }
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const err = validateForm();
+      if (err) {
+        errorEl.style.display = 'block';
+        errorEl.textContent = err;
+        successEl.style.display = 'none';
+        return;
+      }
+      errorEl.style.display = 'none';
+      successEl.style.display = 'block';
+      setTimeout(() => {
+        form.reset();
+        ageEl.value = '';
+        successEl.style.display = 'none';
+      }, 3000);
+    });
+  </script>
+</body>
+</html>
